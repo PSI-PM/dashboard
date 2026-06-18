@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Instructor Hub — PSI Project Management, Inc.</title>
+<meta name="description" content="Instructor access hub for PSI Project Management, Inc. training apps.">
+<meta name="theme-color" content="#050f22">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   THEME TOKENS — copied from the PMPathway app so this hub
+   matches it exactly. Change values here to re-theme everything.
+   ============================================================ */
+:root {
+  --blue:#00a8ff; --blue-dark:#0078dd; --blue-light:rgba(0,140,255,0.12); --blue-mid:rgba(0,140,255,0.3);
+  --green:#00c8a8; --green-dark:#00a08a; --green-light:rgba(0,180,160,0.12);
+  --yellow:#e0a030; --yellow-dark:#c07800; --yellow-light:rgba(220,150,30,0.12);
+  --red:#ff6060; --red-dark:#cc3030;
+  --bg:#050f22;
+  --gray-50:rgba(255,255,255,0.03); --gray-100:rgba(255,255,255,0.05); --gray-200:rgba(0,140,255,0.2);
+  --gray-400:#7ab0d0; --gray-500:#5a8aaa; --gray-700:#90c8f0; --gray-900:#e0f0ff;
+  --radius:10px; --radius-lg:16px;
+  --card-bg:rgba(0,60,180,0.08); --card-border:rgba(0,140,255,0.25);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Source Sans 3",sans-serif; background:var(--bg); color:var(--gray-900); min-height:100vh; -webkit-text-size-adjust:100%; }
+h1,h2,h3 { font-family:"Playfair Display",serif; color:var(--gray-900); }
+a { color:inherit; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+
+/* ── HEADER ── */
+.hub-header { background:rgba(5,13,26,0.92); border-bottom:0.5px solid rgba(0,140,255,0.2); box-shadow:0 0 20px rgba(0,80,255,0.15); position:sticky; top:0; z-index:100; backdrop-filter:blur(12px); }
+.hub-header-row { display:flex; align-items:center; justify-content:space-between; padding:0 24px; height:58px; max-width:1100px; margin:0 auto; }
+.hub-brand { display:flex; align-items:center; gap:14px; }
+.hub-logo { background:rgba(0,140,255,0.15); border:0.5px solid rgba(0,160,255,0.4); color:white; box-shadow:0 0 12px rgba(0,140,255,0.25); font-family:"Playfair Display",serif; font-size:17px; font-weight:700; padding:5px 12px; border-radius:6px; }
+.hub-logo span { color:#00e8ff; text-shadow:0 0 14px rgba(0,230,255,0.8); font-weight:700; }
+.hub-divider { width:1px; height:22px; background:var(--gray-200); }
+.hub-subtitle { font-size:12px; color:var(--gray-500); }
+.hub-header-link { font-size:12px; color:var(--gray-400); text-decoration:none; padding:6px 10px; border-radius:6px; }
+.hub-header-link:hover { color:var(--blue); background:var(--gray-50); }
+
+/* ── HERO ── */
+.hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,90,255,0.35) 0%, rgba(0,50,180,0.12) 45%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 15% 90%, rgba(0,40,140,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 85% 80%, rgba(0,180,200,0.13) 0%, transparent 55%),
+    linear-gradient(180deg, #040d1c 0%, #050f22 60%, #04091a 100%);
+  padding:64px 24px 56px; text-align:center;
+}
+.hero-eyebrow { display:inline-block; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); background:var(--blue-light); border:0.5px solid rgba(0,160,255,0.35); padding:6px 14px; border-radius:20px; margin-bottom:18px; }
+.hero h1 { font-size:clamp(28px,4vw,42px); line-height:1.2; margin-bottom:14px; }
+.hero p { font-size:15px; color:var(--gray-400); max-width:520px; margin:0 auto; line-height:1.6; }
+
+/* ── APPS GRID ── */
+.apps-section { max-width:1100px; margin:0 auto; padding:0 24px 64px; }
+.section-label { font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-500); margin-bottom:18px; }
+.apps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.app-card {
+  background:var(--card-bg); border:0.5px solid var(--card-border); border-radius:var(--radius-lg);
+  padding:26px; display:flex; flex-direction:column; transition:transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+.app-card:hover { transform:translateY(-4px); box-shadow:0 14px 30px rgba(0,0,0,0.5), 0 0 18px rgba(0,140,255,0.18); border-color:rgba(0,170,255,0.45); }
+.app-card-icon { width:48px; height:48px; border-radius:12px; background:rgba(0,140,255,0.15); border:0.5px solid rgba(0,160,255,0.35); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px; box-shadow:0 0 14px rgba(0,140,255,0.2); }
+.app-card h3 { font-size:19px; margin-bottom:4px; }
+.app-card .tagline { font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--blue); margin-bottom:12px; }
+.app-card p.desc { font-size:13px; color:var(--gray-400); line-height:1.6; flex:1; margin-bottom:20px; }
+.app-card-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.app-launch-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:8px; background:linear-gradient(90deg,#0050d0,#0090e8); color:white; font-size:13px; font-weight:600; text-decoration:none; box-shadow:0 4px 14px rgba(0,120,220,0.35); transition:filter 0.15s; }
+.app-launch-btn:hover { filter:brightness(1.12); }
+.app-pending-badge { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:8px; background:var(--yellow-light); border:0.5px solid rgba(220,150,30,0.35); color:var(--yellow); font-size:12px; font-weight:600; }
+.app-status-dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 8px rgba(0,200,160,0.7); }
+.app-status-dot.pending { background:var(--yellow); box-shadow:0 0 8px rgba(220,150,30,0.6); }
+
+/* ── RESOURCES ── */
+.resources-section { max-width:1100px; margin:0 auto; padding:0 24px 64px; }
+.resources-row { display:flex; gap:16px; flex-wrap:wrap; }
+.resource-link { flex:1; min-width:220px; display:flex; align-items:center; gap:12px; background:var(--gray-50); border:0.5px solid var(--gray-200); border-radius:var(--radius); padding:16px 18px; text-decoration:none; transition:border-color 0.15s, background 0.15s; }
+.resource-link:hover { border-color:rgba(0,160,255,0.4); background:rgba(0,100,255,0.08); }
+.resource-link .ico { font-size:18px; }
+.resource-link .label { font-size:13px; font-weight:600; color:var(--gray-900); }
+.resource-link .sub { font-size:11px; color:var(--gray-500); }
+
+/* ── FOOTER ── */
+.hub-footer { border-top:0.5px solid rgba(0,140,255,0.15); background:rgba(5,13,26,0.9); padding:22px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; max-width:1100px; margin:0 auto; }
+.psi-badge { background:var(--blue); color:white; font-size:12px; font-weight:700; padding:3px 8px; border-radius:4px; }
+.footer-brand { display:flex; align-items:center; gap:10px; }
+.footer-brand .name { font-size:12px; font-weight:600; color:var(--gray-700); }
+.footer-brand .sub { font-size:11px; color:var(--gray-400); }
+.footer-copy { font-size:11px; color:var(--gray-400); }
+
+@media (max-width:900px) {
+  .apps-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:640px) {
+  .hub-header-row { padding:0 16px; }
+  .hero { padding:48px 16px 40px; }
+  .apps-section, .resources-section { padding:0 16px 48px; }
+  .hub-footer { padding:18px 16px; flex-direction:column; align-items:flex-start; }
+  .apps-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+  <header class="hub-header">
+    <div class="hub-header-row">
+      <div class="hub-brand">
+        <div class="hub-logo">PSI<span>Hub</span></div>
+        <div class="hub-divider"></div>
+        <div class="hub-subtitle">Instructor Access</div>
+      </div>
+      <a class="hub-header-link" href="https://psipm.com" target="_blank" rel="noopener">psipm.com ↗</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">PSI Project Management, Inc.</div>
+    <h1>Your apps, one place to start class.</h1>
+    <p>Everything you need to teach is below — launch any app to jump straight into your instructor view.</p>
+  </section>
+
+  <section class="apps-section">
+    <div class="section-label">Your Apps</div>
+    <div class="apps-grid" id="apps-grid"></div>
+  </section>
+
+  <section class="resources-section">
+    <div class="section-label">Resources</div>
+    <div class="resources-row">
+      <a class="resource-link" href="mailto:info@psipm.com">
+        <span class="ico">✉️</span>
+        <div><div class="label">Contact PSI</div><div class="sub">info@psipm.com</div></div>
+      </a>
+      <a class="resource-link" href="https://psipm.com" target="_blank" rel="noopener">
+        <span class="ico">🌐</span>
+        <div><div class="label">PSI Website</div><div class="sub">psipm.com</div></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="hub-footer">
+    <div class="footer-brand">
+      <span class="psi-badge">PSI</span>
+      <div>
+        <div class="name">PSI Project Management, Inc.</div>
+        <div class="sub">PMI Authorized Training Partner · psipm.com</div>
+      </div>
+    </div>
+    <div class="footer-copy">Instructor Hub © 2026 PSI Project Management, Inc.</div>
+  </footer>
+
+<script>
+/* ============================================================
+   EDIT THIS LIST to add your real apps.
+   - name:        shown as the card title
+   - tagline:     short uppercase label under the title
+   - desc:        1-2 sentence description
+   - icon:        any emoji or short text
+   - url:         the live link to the app. Leave as '' or '#'
+                  to show a "Coming soon" badge instead of a
+                  launch button.
+   ============================================================ */
+const APPS = [
+  {
+    name: "PSI PM LMS",
+    tagline: "Main Learning Platform",
+    desc: "The primary TalentLMS dashboard for course content, enrollments, and progress tracking.",
+    icon: "🎓",
+    url: "https://psipm.talentlms.com/plus/dashboard"
+  },
+  {
+    name: "PMP v4 LMS",
+    tagline: "PMP Exam Prep Course",
+    desc: "TalentLMS course site for the PMP v4 exam prep curriculum.",
+    icon: "📘",
+    url: "https://pmp-psipm.talentlms.com/plus/"
+  },
+  {
+    name: "CAPM LMS",
+    tagline: "CAPM Certification Course",
+    desc: "TalentLMS course site for the CAPM certification curriculum.",
+    icon: "📗",
+    url: "https://capm-psipm.talentlms.com/plus/login"
+  },
+  {
+    name: "Attendance Portal",
+    tagline: "Track Student Attendance",
+    desc: "Log and review student attendance across cohorts and sessions.",
+    icon: "✅",
+    url: "https://psi-pm.github.io/Attendance-Portal/"
+  },
+  {
+    name: "Application Review",
+    tagline: "PMP Application Review",
+    desc: "Review and process student PMP exam applications.",
+    icon: "📝",
+    url: "https://psi-pm.github.io/pmp_application_review/"
+  },
+  {
+    name: "PMPathway",
+    tagline: "PMP Exam Preparation",
+    desc: "Practice questions, study tools, and exam simulations for PMP certification candidates.",
+    icon: "🧭",
+    url: "https://psi-pm.github.io/pmpathway/"
+  },
+  {
+    name: "PSI PM SharePoint",
+    tagline: "Internal Documents & Files",
+    desc: "Shared SharePoint site for internal documents, templates, and resources.",
+    icon: "📁",
+    url: "https://psiprojectmanagement.sharepoint.com/sites/PSIProjectManagement"
+  }
+];
+
+function renderApps() {
+  const grid = document.getElementById('apps-grid');
+  grid.innerHTML = APPS.map(app => {
+    const isLive = app.url && app.url.trim() !== '' && app.url.trim() !== '#';
+    const footer = isLive
+      ? `<a class="app-launch-btn" href="${app.url}" target="_blank" rel="noopener">Launch App ↗</a>
+         <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray-500)"><span class="app-status-dot"></span>Live</span>`
+      : `<span class="app-pending-badge">⏳ Link coming soon</span>`;
+    return `
+      <div class="app-card">
+        <div class="app-card-icon">${app.icon}</div>
+        <h3>${app.name}</h3>
+        <div class="tagline">${app.tagline}</div>
+        <p class="desc">${app.desc}</p>
+        <div class="app-card-footer">${footer}</div>
+      </div>`;
+  }).join('');
+}
+renderApps();
+</script>
+
+</body>
+</html>
